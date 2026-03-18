@@ -161,12 +161,12 @@ ComponentListener {
     private final JButton girlButton = new JButton();
     private final JButton boyButton = new JButton();
     private final JButton throwButton = new AppButton("윷 던지기", PRIMARY, Color.WHITE);
-    private final JButton resetButton = new AppButton("다시 시작", new Color(236, 226, 214), TEXT_MAIN);
+    private final JButton resetButton = new AppButton("다시 시작", PRIMARY, Color.WHITE);
     private final JButton gameMenuButton = new AppMenuButton("메인", PRIMARY, Color.WHITE);
     private final JButton startGameButton = new AppMenuButton("게임 시작", PRIMARY, Color.WHITE);
-    private final JButton rankingButton = new AppMenuButton("랭킹", Color.WHITE, TEXT_MAIN);
-    private final JButton profileButton = new AppMenuButton("내 정보", Color.WHITE, TEXT_MAIN);
-    private final JButton backButton = new AppButton("뒤로", new Color(236, 226, 214), TEXT_MAIN);
+    private final JButton rankingButton = new AppMenuButton("랭킹", PRIMARY, Color.WHITE);
+    private final JButton profileButton = new AppMenuButton("내 정보", PRIMARY, Color.WHITE);
+    private final JButton backButton = new AppButton("뒤로", PRIMARY, Color.WHITE);
     private final JButton editNameButton = new AppButton("이름 수정", PRIMARY, Color.WHITE);
     private final JEditorPane rankingArea = new JEditorPane();
     private final JEditorPane profileArea = new JEditorPane();
@@ -1807,11 +1807,11 @@ ComponentListener {
             if (bl) {
                 this.playerMood = 1;
                 this.aiMood = 2;
-                this.showWinner("플레이어 승리");
+                this.showWinner("승리 /");
             } else {
                 this.playerMood = 2;
                 this.aiMood = 1;
-                this.showWinner("상대 승리");
+                this.showWinner("패배 /");
             }
             this.boardView.repaint();
             return;
@@ -2075,7 +2075,7 @@ ComponentListener {
         int n2 = this.finalScore(this.aiPieces, !bl);
         this.playerTotalScore += n;
         this.saveProfile();
-        String string2 = "점수  플레이어 " + n + " : 상대 " + n2;
+        String string2 = "플레이어 " + n + " : 상대 " + n2;
         String string3 = string + "\n" + string2 + "\n완주한 말 1개당 10점, 승리 보너스 20점";
         this.throwButton.setEnabled(false);
         this.statusLabel.setText(string + "  " + string2);
