@@ -1,0 +1,650 @@
+[Yutnori AI] OpenAI 요청 시작
+[Yutnori AI] 후보 수: 4
+[Yutnori AI] 프롬프트:
+You are choosing the opponent move in a Korean Yutnori game.
+Pick exactly one legal move id from the list.
+Prefer winning, finishing, capturing when it grants tempo, making safe stacks, and avoiding danger.
+Game rules for this match:
+- Capturing enemy pieces gives one extra throw only when the current result is Do, Gae, Geol, or Back Do.
+- Yut and Mo already grant an extra throw by themselves, so capturing with Yut or Mo does not add another extra throw.
+- If a move finishes a piece, that is strong.
+- If a move captures and gains an extra throw, strongly prefer it over simply advancing.
+- Do not mindlessly push one piece only. Compare finishing, capture tempo, safe stacking, and danger for every option.
+- If a move leaves a piece in danger, avoid it unless the reward is clearly better.
+- Use the provided candidate fields finishes, capture_bonus_throw, result_bonus_throw, current_stack, landing_stack, and danger.
+- Write the reason in easy Korean.
+- Keep the reason within 2 short lines.
+- Use a consistent polite tone ending with phrases like 했습니다, 좋습니다, 불리합니다.
+- In the reason, compare this choice against the main alternatives and explain why this move is better.
+- Explicitly mention the selected piece number and at least one compared alternative.
+- If you chose to bring out a new piece instead of moving an existing one, say why the new piece is better.
+- If you chose one piece over another piece, say why that piece is better than the other piece.
+- Mention concrete factors like capture, extra throw, finish, stack safety, route progress, or danger.
+- If you mention danger, briefly say why it is dangerous, such as being easy to capture, standing alone, or landing on a threatened node.
+- If the legal moves are effectively identical, say that they were equivalent and you chose the lowest id for consistency.
+Return JSON only: {"choice_id": number, "reason": "2-line Korean comparison in a consistent polite tone"}
+
+Pending throw results: 걸
+Opponent pieces: 1:home | 2:home | 3:home | 4:home
+Player pieces: 1:home | 2:home | 3:home | 4:node-18-route-0-step-2
+Legal moves:
+id=1, result=걸, piece=1, from=home, to=node-17-route-0-step-3, current_stack=1, landing_stack=1, finishes=false, capture=0, capture_bonus_throw=false, result_bonus_throw=false, danger=1, heuristic=-11
+id=2, result=걸, piece=2, from=home, to=node-17-route-0-step-3, current_stack=1, landing_stack=1, finishes=false, capture=0, capture_bonus_throw=false, result_bonus_throw=false, danger=1, heuristic=-11
+id=3, result=걸, piece=3, from=home, to=node-17-route-0-step-3, current_stack=1, landing_stack=1, finishes=false, capture=0, capture_bonus_throw=false, result_bonus_throw=false, danger=1, heuristic=-11
+id=4, result=걸, piece=4, from=home, to=node-17-route-0-step-3, current_stack=1, landing_stack=1, finishes=false, capture=0, capture_bonus_throw=false, result_bonus_throw=false, danger=1, heuristic=-11
+
+[Yutnori AI] OpenAI 응답 코드: 200
+[Yutnori AI] OpenAI 응답 본문:
+{
+  "id": "resp_0afb32be168d933e0069ba46dafb908194a6f1f649ad59308b",
+  "object": "response",
+  "created_at": 1773815515,
+  "status": "completed",
+  "background": false,
+  "billing": {
+    "payer": "developer"
+  },
+  "completed_at": 1773815516,
+  "error": null,
+  "frequency_penalty": 0.0,
+  "incomplete_details": null,
+  "instructions": null,
+  "max_output_tokens": 120,
+  "max_tool_calls": null,
+  "model": "gpt-4.1-mini-2025-04-14",
+  "output": [
+    {
+      "id": "msg_0afb32be168d933e0069ba46dba5108194a0c545b8dae00300",
+      "type": "message",
+      "status": "completed",
+      "content": [
+        {
+          "type": "output_text",
+          "annotations": [],
+          "logprobs": [],
+          "text": "{\"choice_id\":1,\"reason\":\"1\ubc88 \ub9d0\uc744 \uc9d1\uc5d0\uc11c \uaebc\ub0b4\ub294 \uac83\uc740 2, 3, 4\ubc88\uacfc \ub3d9\uc77c\ud558\uc9c0\ub9cc, 1\ubc88\uc744 \uc120\ud0dd\ud55c \uc774\uc720\ub294 \uc77c\uad00\uc131\uc744 \uc704\ud574 \uac00\uc7a5 \ub0ae\uc740 ID\ub97c \uc120\ud0dd\ud588\uae30 \ub54c\ubb38\uc785\ub2c8\ub2e4. \ubaa8\ub450 \uc704\ud5d8\ub3c4\uac00 \uac19\uace0 \ud2b9\ubcc4\ud55c \uc774\uc810\uc774 \uc5c6\uc73c\ubbc0\ub85c 1\ubc88\uc774 \ubb34\ub09c\ud569\ub2c8\ub2e4.\"}"
+        }
+      ],
+      "role": "assistant"
+    }
+  ],
+  "parallel_tool_calls": true,
+  "presence_penalty": 0.0,
+  "previous_response_id": null,
+  "prompt_cache_key": null,
+  "prompt_cache_retention": null,
+  "reasoning": {
+    "effort": null,
+    "summary": null
+  },
+  "safety_identifier": null,
+  "service_tier": "default",
+  "store": true,
+  "temperature": 0.2,
+  "text": {
+    "format": {
+      "type": "json_schema",
+      "description": null,
+      "name": "move_choice",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "choice_id",
+          "reason"
+        ],
+        "properties": {
+          "choice_id": {
+            "type": "integer"
+          },
+          "reason": {
+            "type": "string"
+          }
+        }
+      },
+      "strict": true
+    },
+    "verbosity": "medium"
+  },
+  "tool_choice": "auto",
+  "tools": [],
+  "top_logprobs": 0,
+  "top_p": 1.0,
+  "truncation": "disabled",
+  "usage": {
+    "input_tokens": 795,
+    "input_tokens_details": {
+      "cached_tokens": 0
+    },
+    "output_tokens": 77,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 872
+  },
+  "user": null,
+  "metadata": {}
+}
+[Yutnori AI] 파싱한 choice_id: 1
+[Yutnori AI] 선택 이유: 1번 말을 집에서 꺼내는 것은 2, 3, 4번과 동일하지만, 1번을 선택한 이유는 일관성을 위해 가장 낮은 ID를 선택했기 때문입니다. 모두 위험도가 같고 특별한 이점이 없으므로 1번이 무난합니다.
+[Yutnori AI] OpenAI 선택 적용: id=1, result=걸, piece=1, from=home, to=node-17-route-0-step-3, current_stack=1, landing_stack=1, finishes=false, capture=0, capture_bonus_throw=false, result_bonus_throw=false, danger=1, heuristic=-11, reason=1번 말을 집에서 꺼내는 것은 2, 3, 4번과 동일하지만, 1번을 선택한 이유는 일관성을 위해 가장 낮은 ID를 선택했기 때문입니다. 모두 위험도가 같고 특별한 이점이 없으므로 1번이 무난합니다.
+[Yutnori AI] OpenAI 요청 시작
+[Yutnori AI] 후보 수: 4
+[Yutnori AI] 프롬프트:
+You are choosing the opponent move in a Korean Yutnori game.
+Pick exactly one legal move id from the list.
+Prefer winning, finishing, capturing when it grants tempo, making safe stacks, and avoiding danger.
+Game rules for this match:
+- Capturing enemy pieces gives one extra throw only when the current result is Do, Gae, Geol, or Back Do.
+- Yut and Mo already grant an extra throw by themselves, so capturing with Yut or Mo does not add another extra throw.
+- If a move finishes a piece, that is strong.
+- If a move captures and gains an extra throw, strongly prefer it over simply advancing.
+- Do not mindlessly push one piece only. Compare finishing, capture tempo, safe stacking, and danger for every option.
+- If a move leaves a piece in danger, avoid it unless the reward is clearly better.
+- Use the provided candidate fields finishes, capture_bonus_throw, result_bonus_throw, current_stack, landing_stack, and danger.
+- Write the reason in easy Korean.
+- Keep the reason within 2 short lines.
+- Use a consistent polite tone ending with phrases like 했습니다, 좋습니다, 불리합니다.
+- In the reason, compare this choice against the main alternatives and explain why this move is better.
+- Explicitly mention the selected piece number and at least one compared alternative.
+- If you chose to bring out a new piece instead of moving an existing one, say why the new piece is better.
+- If you chose one piece over another piece, say why that piece is better than the other piece.
+- Mention concrete factors like capture, extra throw, finish, stack safety, route progress, or danger.
+- If you mention danger, briefly say why it is dangerous, such as being easy to capture, standing alone, or landing on a threatened node.
+- If the legal moves are effectively identical, say that they were equivalent and you chose the lowest id for consistency.
+Return JSON only: {"choice_id": number, "reason": "2-line Korean comparison in a consistent polite tone"}
+
+Pending throw results: 걸
+Opponent pieces: 1:node-17-route-0-step-3 | 2:home | 3:home | 4:home
+Player pieces: 1:home | 2:home | 3:node-18-route-0-step-2 | 4:node-18-route-0-step-2
+Legal moves:
+id=1, result=걸, piece=1, from=node-17-route-0-step-3, to=node-14-route-0-step-6, current_stack=1, landing_stack=1, finishes=false, capture=0, capture_bonus_throw=false, result_bonus_throw=false, danger=2, heuristic=-198
+id=2, result=걸, piece=2, from=home, to=node-17-route-0-step-3, current_stack=1, landing_stack=1, finishes=false, capture=0, capture_bonus_throw=false, result_bonus_throw=false, danger=2, heuristic=-131
+id=3, result=걸, piece=3, from=home, to=node-17-route-0-step-3, current_stack=1, landing_stack=1, finishes=false, capture=0, capture_bonus_throw=false, result_bonus_throw=false, danger=2, heuristic=-131
+id=4, result=걸, piece=4, from=home, to=node-17-route-0-step-3, current_stack=1, landing_stack=1, finishes=false, capture=0, capture_bonus_throw=false, result_bonus_throw=false, danger=2, heuristic=-131
+
+[Yutnori AI] OpenAI 응답 코드: 200
+[Yutnori AI] OpenAI 응답 본문:
+{
+  "id": "resp_031d7b375fd1c6f60069ba46ea2a94819cb91b2ccb44b2fd78",
+  "object": "response",
+  "created_at": 1773815530,
+  "status": "completed",
+  "background": false,
+  "billing": {
+    "payer": "developer"
+  },
+  "completed_at": 1773815531,
+  "error": null,
+  "frequency_penalty": 0.0,
+  "incomplete_details": null,
+  "instructions": null,
+  "max_output_tokens": 120,
+  "max_tool_calls": null,
+  "model": "gpt-4.1-mini-2025-04-14",
+  "output": [
+    {
+      "id": "msg_031d7b375fd1c6f60069ba46eab654819c94bb2d188216770f",
+      "type": "message",
+      "status": "completed",
+      "content": [
+        {
+          "type": "output_text",
+          "annotations": [],
+          "logprobs": [],
+          "text": "{\"choice_id\":2,\"reason\":\"2\ubc88 \ub9d0\uc744 \uc9d1\uc5d0\uc11c \uaebc\ub0b4\ub294 \uac83\uc774 1\ubc88 \ub9d0\uc744 \uc774\ub3d9\ud558\ub294 \uac83\ubcf4\ub2e4 \uc548\uc804\ud558\uc9c0 \ubabb\ud558\uc9c0\ub9cc, 3\ubc88\uacfc 4\ubc88\ubcf4\ub2e4 \ube60\ub974\uac8c \uc9c4\ucd9c\ud558\uc5ec \uc55e\uc73c\ub85c \uc720\ub9ac\ud569\ub2c8\ub2e4. 1\ubc88\uc740 \uc704\ud5d8\ub3c4\uac00 \ub192\uc544 \ubd88\ub9ac\ud558\ubbc0\ub85c 2\ubc88 \uc120\ud0dd\uc774 \uc88b\uc2b5\ub2c8\ub2e4.\"}"
+        }
+      ],
+      "role": "assistant"
+    }
+  ],
+  "parallel_tool_calls": true,
+  "presence_penalty": 0.0,
+  "previous_response_id": null,
+  "prompt_cache_key": null,
+  "prompt_cache_retention": null,
+  "reasoning": {
+    "effort": null,
+    "summary": null
+  },
+  "safety_identifier": null,
+  "service_tier": "default",
+  "store": true,
+  "temperature": 0.2,
+  "text": {
+    "format": {
+      "type": "json_schema",
+      "description": null,
+      "name": "move_choice",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "choice_id",
+          "reason"
+        ],
+        "properties": {
+          "choice_id": {
+            "type": "integer"
+          },
+          "reason": {
+            "type": "string"
+          }
+        }
+      },
+      "strict": true
+    },
+    "verbosity": "medium"
+  },
+  "tool_choice": "auto",
+  "tools": [],
+  "top_logprobs": 0,
+  "top_p": 1.0,
+  "truncation": "disabled",
+  "usage": {
+    "input_tokens": 818,
+    "input_tokens_details": {
+      "cached_tokens": 0
+    },
+    "output_tokens": 71,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 889
+  },
+  "user": null,
+  "metadata": {}
+}
+[Yutnori AI] 파싱한 choice_id: 2
+[Yutnori AI] 선택 이유: 2번 말을 집에서 꺼내는 것이 1번 말을 이동하는 것보다 안전하지 못하지만, 3번과 4번보다 빠르게 진출하여 앞으로 유리합니다. 1번은 위험도가 높아 불리하므로 2번 선택이 좋습니다.
+[Yutnori AI] OpenAI 선택 적용: id=2, result=걸, piece=2, from=home, to=node-17-route-0-step-3, current_stack=1, landing_stack=1, finishes=false, capture=0, capture_bonus_throw=false, result_bonus_throw=false, danger=2, heuristic=-131, reason=2번 말을 집에서 꺼내는 것이 1번 말을 이동하는 것보다 안전하지 못하지만, 3번과 4번보다 빠르게 진출하여 앞으로 유리합니다. 1번은 위험도가 높아 불리하므로 2번 선택이 좋습니다.
+[Yutnori AI] OpenAI 요청 시작
+[Yutnori AI] 후보 수: 4
+[Yutnori AI] 프롬프트:
+You are choosing the opponent move in a Korean Yutnori game.
+Pick exactly one legal move id from the list.
+Prefer winning, finishing, capturing when it grants tempo, making safe stacks, and avoiding danger.
+Game rules for this match:
+- Capturing enemy pieces gives one extra throw only when the current result is Do, Gae, Geol, or Back Do.
+- Yut and Mo already grant an extra throw by themselves, so capturing with Yut or Mo does not add another extra throw.
+- If a move finishes a piece, that is strong.
+- If a move captures and gains an extra throw, strongly prefer it over simply advancing.
+- Do not mindlessly push one piece only. Compare finishing, capture tempo, safe stacking, and danger for every option.
+- If a move leaves a piece in danger, avoid it unless the reward is clearly better.
+- Use the provided candidate fields finishes, capture_bonus_throw, result_bonus_throw, current_stack, landing_stack, and danger.
+- Write the reason in easy Korean.
+- Keep the reason within 2 short lines.
+- Use a consistent polite tone ending with phrases like 했습니다, 좋습니다, 불리합니다.
+- In the reason, compare this choice against the main alternatives and explain why this move is better.
+- Explicitly mention the selected piece number and at least one compared alternative.
+- If you chose to bring out a new piece instead of moving an existing one, say why the new piece is better.
+- If you chose one piece over another piece, say why that piece is better than the other piece.
+- Mention concrete factors like capture, extra throw, finish, stack safety, route progress, or danger.
+- If you mention danger, briefly say why it is dangerous, such as being easy to capture, standing alone, or landing on a threatened node.
+- If the legal moves are effectively identical, say that they were equivalent and you chose the lowest id for consistency.
+Return JSON only: {"choice_id": number, "reason": "2-line Korean comparison in a consistent polite tone"}
+
+Pending throw results: 도
+Opponent pieces: 1:node-17-route-0-step-3 | 2:node-17-route-0-step-3 | 3:home | 4:home
+Player pieces: 1:home | 2:node-18-route-0-step-2 | 3:node-18-route-0-step-2 | 4:node-18-route-0-step-2
+Legal moves:
+id=1, result=도, piece=1, from=node-17-route-0-step-3, to=node-16-route-0-step-4, current_stack=2, landing_stack=2, finishes=false, capture=0, capture_bonus_throw=false, result_bonus_throw=false, danger=3, heuristic=-796
+id=2, result=도, piece=2, from=node-17-route-0-step-3, to=node-16-route-0-step-4, current_stack=2, landing_stack=2, finishes=false, capture=0, capture_bonus_throw=false, result_bonus_throw=false, danger=3, heuristic=-796
+id=3, result=도, piece=3, from=home, to=node-19-route-0-step-1, current_stack=1, landing_stack=1, finishes=false, capture=0, capture_bonus_throw=false, result_bonus_throw=false, danger=3, heuristic=-279
+id=4, result=도, piece=4, from=home, to=node-19-route-0-step-1, current_stack=1, landing_stack=1, finishes=false, capture=0, capture_bonus_throw=false, result_bonus_throw=false, danger=3, heuristic=-279
+
+[Yutnori AI] OpenAI 응답 코드: 200
+[Yutnori AI] OpenAI 응답 본문:
+{
+  "id": "resp_0c8ce7a47cc72c4c0069ba46f740d081a08896b160db18772d",
+  "object": "response",
+  "created_at": 1773815543,
+  "status": "completed",
+  "background": false,
+  "billing": {
+    "payer": "developer"
+  },
+  "completed_at": 1773815544,
+  "error": null,
+  "frequency_penalty": 0.0,
+  "incomplete_details": null,
+  "instructions": null,
+  "max_output_tokens": 120,
+  "max_tool_calls": null,
+  "model": "gpt-4.1-mini-2025-04-14",
+  "output": [
+    {
+      "id": "msg_0c8ce7a47cc72c4c0069ba46f7b6ac81a0861ef8ede00a9cf4",
+      "type": "message",
+      "status": "completed",
+      "content": [
+        {
+          "type": "output_text",
+          "annotations": [],
+          "logprobs": [],
+          "text": "{\"choice_id\":1,\"reason\":\"1\ubc88 \ub9d0\uc744 \uc774\ub3d9\ud558\ub294 \uac83\uc774 2\ubc88 \ub9d0\uacfc \ub3d9\uc77c\ud558\uc9c0\ub9cc, 1\ubc88 \ub9d0\uc744 \uc120\ud0dd\ud588\uc2b5\ub2c8\ub2e4. \uc0c8 \ub9d0\uc744 \ub0b4\ub294 3\ubc88, 4\ubc88\ubcf4\ub2e4 \uc9c4\ud589\ub3c4\uac00 \ub192\uc544 \uc704\ud5d8\uc740 \uc788\uc9c0\ub9cc \ub354 \uc720\ub9ac\ud569\ub2c8\ub2e4.\"}"
+        }
+      ],
+      "role": "assistant"
+    }
+  ],
+  "parallel_tool_calls": true,
+  "presence_penalty": 0.0,
+  "previous_response_id": null,
+  "prompt_cache_key": null,
+  "prompt_cache_retention": null,
+  "reasoning": {
+    "effort": null,
+    "summary": null
+  },
+  "safety_identifier": null,
+  "service_tier": "default",
+  "store": true,
+  "temperature": 0.2,
+  "text": {
+    "format": {
+      "type": "json_schema",
+      "description": null,
+      "name": "move_choice",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "choice_id",
+          "reason"
+        ],
+        "properties": {
+          "choice_id": {
+            "type": "integer"
+          },
+          "reason": {
+            "type": "string"
+          }
+        }
+      },
+      "strict": true
+    },
+    "verbosity": "medium"
+  },
+  "tool_choice": "auto",
+  "tools": [],
+  "top_logprobs": 0,
+  "top_p": 1.0,
+  "truncation": "disabled",
+  "usage": {
+    "input_tokens": 841,
+    "input_tokens_details": {
+      "cached_tokens": 0
+    },
+    "output_tokens": 55,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 896
+  },
+  "user": null,
+  "metadata": {}
+}
+[Yutnori AI] 파싱한 choice_id: 1
+[Yutnori AI] 선택 이유: 1번 말을 이동하는 것이 2번 말과 동일하지만, 1번 말을 선택했습니다. 새 말을 내는 3번, 4번보다 진행도가 높아 위험은 있지만 더 유리합니다.
+[Yutnori AI] OpenAI 선택 적용: id=1, result=도, piece=1, from=node-17-route-0-step-3, to=node-16-route-0-step-4, current_stack=2, landing_stack=2, finishes=false, capture=0, capture_bonus_throw=false, result_bonus_throw=false, danger=3, heuristic=-796, reason=1번 말을 이동하는 것이 2번 말과 동일하지만, 1번 말을 선택했습니다. 새 말을 내는 3번, 4번보다 진행도가 높아 위험은 있지만 더 유리합니다.
+[Yutnori AI] OpenAI 요청 시작
+[Yutnori AI] 후보 수: 4
+[Yutnori AI] 프롬프트:
+You are choosing the opponent move in a Korean Yutnori game.
+Pick exactly one legal move id from the list.
+Prefer winning, finishing, capturing when it grants tempo, making safe stacks, and avoiding danger.
+Game rules for this match:
+- Capturing enemy pieces gives one extra throw only when the current result is Do, Gae, Geol, or Back Do.
+- Yut and Mo already grant an extra throw by themselves, so capturing with Yut or Mo does not add another extra throw.
+- If a move finishes a piece, that is strong.
+- If a move captures and gains an extra throw, strongly prefer it over simply advancing.
+- Do not mindlessly push one piece only. Compare finishing, capture tempo, safe stacking, and danger for every option.
+- If a move leaves a piece in danger, avoid it unless the reward is clearly better.
+- Use the provided candidate fields finishes, capture_bonus_throw, result_bonus_throw, current_stack, landing_stack, and danger.
+- Write the reason in easy Korean.
+- Keep the reason within 2 short lines.
+- Use a consistent polite tone ending with phrases like 했습니다, 좋습니다, 불리합니다.
+- In the reason, compare this choice against the main alternatives and explain why this move is better.
+- Explicitly mention the selected piece number and at least one compared alternative.
+- If you chose to bring out a new piece instead of moving an existing one, say why the new piece is better.
+- If you chose one piece over another piece, say why that piece is better than the other piece.
+- Mention concrete factors like capture, extra throw, finish, stack safety, route progress, or danger.
+- If you mention danger, briefly say why it is dangerous, such as being easy to capture, standing alone, or landing on a threatened node.
+- If the legal moves are effectively identical, say that they were equivalent and you chose the lowest id for consistency.
+Return JSON only: {"choice_id": number, "reason": "2-line Korean comparison in a consistent polite tone"}
+
+Pending throw results: 걸
+Opponent pieces: 1:node-16-route-0-step-4 | 2:node-16-route-0-step-4 | 3:home | 4:home
+Player pieces: 1:node-17-route-0-step-3 | 2:node-18-route-0-step-2 | 3:node-18-route-0-step-2 | 4:node-18-route-0-step-2
+Legal moves:
+id=1, result=걸, piece=1, from=node-16-route-0-step-4, to=node-13-route-0-step-7, current_stack=2, landing_stack=2, finishes=false, capture=0, capture_bonus_throw=false, result_bonus_throw=false, danger=4, heuristic=-1008
+id=2, result=걸, piece=2, from=node-16-route-0-step-4, to=node-13-route-0-step-7, current_stack=2, landing_stack=2, finishes=false, capture=0, capture_bonus_throw=false, result_bonus_throw=false, danger=4, heuristic=-1008
+id=3, result=걸, piece=3, from=home, to=node-17-route-0-step-3, current_stack=1, landing_stack=1, finishes=false, capture=1, capture_bonus_throw=true, result_bonus_throw=false, danger=3, heuristic=289
+id=4, result=걸, piece=4, from=home, to=node-17-route-0-step-3, current_stack=1, landing_stack=1, finishes=false, capture=1, capture_bonus_throw=true, result_bonus_throw=false, danger=3, heuristic=289
+
+[Yutnori AI] OpenAI 응답 코드: 200
+[Yutnori AI] OpenAI 응답 본문:
+{
+  "id": "resp_0115d56854b605060069ba470cb0e8819c8f7ad60ca7a31a54",
+  "object": "response",
+  "created_at": 1773815564,
+  "status": "completed",
+  "background": false,
+  "billing": {
+    "payer": "developer"
+  },
+  "completed_at": 1773815566,
+  "error": null,
+  "frequency_penalty": 0.0,
+  "incomplete_details": null,
+  "instructions": null,
+  "max_output_tokens": 120,
+  "max_tool_calls": null,
+  "model": "gpt-4.1-mini-2025-04-14",
+  "output": [
+    {
+      "id": "msg_0115d56854b605060069ba470d3e1c819cb1f39b9360d31092",
+      "type": "message",
+      "status": "completed",
+      "content": [
+        {
+          "type": "output_text",
+          "annotations": [],
+          "logprobs": [],
+          "text": "{\"choice_id\":3,\"reason\":\"3\ubc88 \ub9d0\uc744 \uc9d1\uc5d0\uc11c \uaebc\ub0b4 \uc0c1\ub300 \ub9d0\uc744 \uc7a1\uc544 \ucd94\uac00 \ub358\uc9c0\uae30\ub97c \uc5bb\ub294 \uac83\uc774 1\ubc88, 2\ubc88 \ub9d0\uc744 \uc6c0\uc9c1\uc774\ub294 \uac83\ubcf4\ub2e4 \uc720\ub9ac\ud569\ub2c8\ub2e4. 4\ubc88 \ub9d0\ub3c4 \ube44\uc2b7\ud558\uc9c0\ub9cc 3\ubc88 \ub9d0\uc744 \uc120\ud0dd\ud55c \uc774\uc720\ub294 \ub3d9\uc77c\ud558\uba70, \uc704\ud5d8\ub3c4\ub3c4 \ub0ae\uc544 \uc548\uc804\ud569\ub2c8\ub2e4.\"}"
+        }
+      ],
+      "role": "assistant"
+    }
+  ],
+  "parallel_tool_calls": true,
+  "presence_penalty": 0.0,
+  "previous_response_id": null,
+  "prompt_cache_key": null,
+  "prompt_cache_retention": null,
+  "reasoning": {
+    "effort": null,
+    "summary": null
+  },
+  "safety_identifier": null,
+  "service_tier": "default",
+  "store": true,
+  "temperature": 0.2,
+  "text": {
+    "format": {
+      "type": "json_schema",
+      "description": null,
+      "name": "move_choice",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "choice_id",
+          "reason"
+        ],
+        "properties": {
+          "choice_id": {
+            "type": "integer"
+          },
+          "reason": {
+            "type": "string"
+          }
+        }
+      },
+      "strict": true
+    },
+    "verbosity": "medium"
+  },
+  "tool_choice": "auto",
+  "tools": [],
+  "top_logprobs": 0,
+  "top_p": 1.0,
+  "truncation": "disabled",
+  "usage": {
+    "input_tokens": 851,
+    "input_tokens_details": {
+      "cached_tokens": 0
+    },
+    "output_tokens": 73,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 924
+  },
+  "user": null,
+  "metadata": {}
+}
+[Yutnori AI] 파싱한 choice_id: 3
+[Yutnori AI] 선택 이유: 3번 말을 집에서 꺼내 상대 말을 잡아 추가 던지기를 얻는 것이 1번, 2번 말을 움직이는 것보다 유리합니다. 4번 말도 비슷하지만 3번 말을 선택한 이유는 동일하며, 위험도도 낮아 안전합니다.
+[Yutnori AI] OpenAI 선택 적용: id=3, result=걸, piece=3, from=home, to=node-17-route-0-step-3, current_stack=1, landing_stack=1, finishes=false, capture=1, capture_bonus_throw=true, result_bonus_throw=false, danger=3, heuristic=289, reason=3번 말을 집에서 꺼내 상대 말을 잡아 추가 던지기를 얻는 것이 1번, 2번 말을 움직이는 것보다 유리합니다. 4번 말도 비슷하지만 3번 말을 선택한 이유는 동일하며, 위험도도 낮아 안전합니다.
+[Yutnori AI] OpenAI 요청 시작
+[Yutnori AI] 후보 수: 4
+[Yutnori AI] 프롬프트:
+You are choosing the opponent move in a Korean Yutnori game.
+Pick exactly one legal move id from the list.
+Prefer winning, finishing, capturing when it grants tempo, making safe stacks, and avoiding danger.
+Game rules for this match:
+- Capturing enemy pieces gives one extra throw only when the current result is Do, Gae, Geol, or Back Do.
+- Yut and Mo already grant an extra throw by themselves, so capturing with Yut or Mo does not add another extra throw.
+- If a move finishes a piece, that is strong.
+- If a move captures and gains an extra throw, strongly prefer it over simply advancing.
+- Do not mindlessly push one piece only. Compare finishing, capture tempo, safe stacking, and danger for every option.
+- If a move leaves a piece in danger, avoid it unless the reward is clearly better.
+- Use the provided candidate fields finishes, capture_bonus_throw, result_bonus_throw, current_stack, landing_stack, and danger.
+- Write the reason in easy Korean.
+- Keep the reason within 2 short lines.
+- Use a consistent polite tone ending with phrases like 했습니다, 좋습니다, 불리합니다.
+- In the reason, compare this choice against the main alternatives and explain why this move is better.
+- Explicitly mention the selected piece number and at least one compared alternative.
+- If you chose to bring out a new piece instead of moving an existing one, say why the new piece is better.
+- If you chose one piece over another piece, say why that piece is better than the other piece.
+- Mention concrete factors like capture, extra throw, finish, stack safety, route progress, or danger.
+- If you mention danger, briefly say why it is dangerous, such as being easy to capture, standing alone, or landing on a threatened node.
+- If the legal moves are effectively identical, say that they were equivalent and you chose the lowest id for consistency.
+Return JSON only: {"choice_id": number, "reason": "2-line Korean comparison in a consistent polite tone"}
+
+Pending throw results: 도
+Opponent pieces: 1:node-16-route-0-step-4 | 2:node-16-route-0-step-4 | 3:node-17-route-0-step-3 | 4:home
+Player pieces: 1:home | 2:node-18-route-0-step-2 | 3:node-18-route-0-step-2 | 4:node-18-route-0-step-2
+Legal moves:
+id=1, result=도, piece=1, from=node-16-route-0-step-4, to=node-15-route-0-step-5, current_stack=2, landing_stack=2, finishes=false, capture=0, capture_bonus_throw=false, result_bonus_throw=false, danger=3, heuristic=-722
+id=2, result=도, piece=2, from=node-16-route-0-step-4, to=node-15-route-0-step-5, current_stack=2, landing_stack=2, finishes=false, capture=0, capture_bonus_throw=false, result_bonus_throw=false, danger=3, heuristic=-722
+id=3, result=도, piece=3, from=node-17-route-0-step-3, to=node-16-route-0-step-4, current_stack=1, landing_stack=2, finishes=false, capture=0, capture_bonus_throw=false, result_bonus_throw=false, danger=3, heuristic=-241
+id=4, result=도, piece=4, from=home, to=node-19-route-0-step-1, current_stack=1, landing_stack=1, finishes=false, capture=0, capture_bonus_throw=false, result_bonus_throw=false, danger=3, heuristic=-279
+
+[Yutnori AI] OpenAI 응답 코드: 200
+[Yutnori AI] OpenAI 응답 본문:
+{
+  "id": "resp_07adc640d8c5a0d80069ba471178e08190b846677ed9e5ecf2",
+  "object": "response",
+  "created_at": 1773815569,
+  "status": "completed",
+  "background": false,
+  "billing": {
+    "payer": "developer"
+  },
+  "completed_at": 1773815570,
+  "error": null,
+  "frequency_penalty": 0.0,
+  "incomplete_details": null,
+  "instructions": null,
+  "max_output_tokens": 120,
+  "max_tool_calls": null,
+  "model": "gpt-4.1-mini-2025-04-14",
+  "output": [
+    {
+      "id": "msg_07adc640d8c5a0d80069ba471217188190bd127aa43c6db57b",
+      "type": "message",
+      "status": "completed",
+      "content": [
+        {
+          "type": "output_text",
+          "annotations": [],
+          "logprobs": [],
+          "text": "{\"choice_id\":3,\"reason\":\"3\ubc88 \ub9d0\uc740 1, 2\ubc88 \ub9d0\ubcf4\ub2e4 \uc704\ud5d8\ub3c4\uac00 \ub0ae\uace0 \uc2a4\ud0dd\uc774 \uc801\uc5b4 \ub354 \uc548\uc804\ud569\ub2c8\ub2e4. 4\ubc88 \ub9d0\uc740 \uc0c8\ub85c \ub098\uc624\ub294 \ub9d0\uc774\ub77c \uc704\ud5d8\ud558\uc9c0\ub9cc 3\ubc88 \ub9d0\uc774 \ub354 \uc9c4\ud589\uc774 \uc88b\uc544 \uc120\ud0dd\ud588\uc2b5\ub2c8\ub2e4.\"}"
+        }
+      ],
+      "role": "assistant"
+    }
+  ],
+  "parallel_tool_calls": true,
+  "presence_penalty": 0.0,
+  "previous_response_id": null,
+  "prompt_cache_key": null,
+  "prompt_cache_retention": null,
+  "reasoning": {
+    "effort": null,
+    "summary": null
+  },
+  "safety_identifier": null,
+  "service_tier": "default",
+  "store": true,
+  "temperature": 0.2,
+  "text": {
+    "format": {
+      "type": "json_schema",
+      "description": null,
+      "name": "move_choice",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "choice_id",
+          "reason"
+        ],
+        "properties": {
+          "choice_id": {
+            "type": "integer"
+          },
+          "reason": {
+            "type": "string"
+          }
+        }
+      },
+      "strict": true
+    },
+    "verbosity": "medium"
+  },
+  "tool_choice": "auto",
+  "tools": [],
+  "top_logprobs": 0,
+  "top_p": 1.0,
+  "truncation": "disabled",
+  "usage": {
+    "input_tokens": 856,
+    "input_tokens_details": {
+      "cached_tokens": 0
+    },
+    "output_tokens": 60,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 916
+  },
+  "user": null,
+  "metadata": {}
+}
+[Yutnori AI] 파싱한 choice_id: 3
+[Yutnori AI] 선택 이유: 3번 말은 1, 2번 말보다 위험도가 낮고 스택이 적어 더 안전합니다. 4번 말은 새로 나오는 말이라 위험하지만 3번 말이 더 진행이 좋아 선택했습니다.
+[Yutnori AI] OpenAI 선택 적용: id=3, result=도, piece=3, from=node-17-route-0-step-3, to=node-16-route-0-step-4, current_stack=1, landing_stack=2, finishes=false, capture=0, capture_bonus_throw=false, result_bonus_throw=false, danger=3, heuristic=-241, reason=3번 말은 1, 2번 말보다 위험도가 낮고 스택이 적어 더 안전합니다. 4번 말은 새로 나오는 말이라 위험하지만 3번 말이 더 진행이 좋아 선택했습니다.

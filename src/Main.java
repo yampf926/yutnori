@@ -389,7 +389,7 @@ ComponentListener {
         this.statusLabel.setForeground(TEXT_MAIN);
         this.throwLabel.setFont(new Font("Malgun Gothic", 0, 14));
         this.throwLabel.setForeground(TEXT_SUB);
-        this.aiReasonLabel.setFont(new Font("Malgun Gothic", 0, 13));
+        this.aiReasonLabel.setFont(new Font("Malgun Gothic", 0, 12));
         this.aiReasonLabel.setForeground(TEXT_SUB);
         this.panelTitleLabel.setFont(new Font("Malgun Gothic", 1, 24));
         this.panelTitleLabel.setForeground(TEXT_MAIN);
@@ -1202,11 +1202,17 @@ ComponentListener {
         int n7 = this.stackedGroup(this.aiPieces, n2).size();
         int n8 = n4 >= 0 ? this.friendlyCountOnNode(this.aiPieces, n4) + n7 : n7;
         int n9 = this.evaluateAiMove(n2, n3);
+        Point[] pointArray = this.copyPieceStates(this.aiPieces);
+        for (int n10 : this.stackedGroup(this.aiPieces, n2)) {
+            pointArray[n10] = point3;
+        }
+        int n10 = this.captureThreatPercent(this.playerPieces, point3);
+        int n11 = this.captureChancePercent(pointArray, this.playerPieces);
         boolean bl = n5 > 0 && !this.hasExtraTurn(n3);
         boolean bl2 = this.hasExtraTurn(n3);
         boolean bl3 = this.isFinishedState(point3);
         StringBuilder stringBuilder = new StringBuilder();
-        stringBuilder.append("id=").append(n).append(", result=").append(RESULT_NAMES[n3]).append(", piece=").append(n2 + 1).append(", from=").append(this.describeAiState(point2)).append(", to=").append(this.describeAiState(point3)).append(", current_stack=").append(n7).append(", landing_stack=").append(n8).append(", finishes=").append(bl3).append(", capture=").append(n5).append(", capture_bonus_throw=").append(bl).append(", result_bonus_throw=").append(bl2).append(", danger=").append(n6).append(", heuristic=").append(n9);
+        stringBuilder.append("id=").append(n).append(", result=").append(RESULT_NAMES[n3]).append(", piece=").append(n2 + 1).append(", from=").append(this.describeAiState(point2)).append(", to=").append(this.describeAiState(point3)).append(", current_stack=").append(n7).append(", landing_stack=").append(n8).append(", finishes=").append(bl3).append(", capture=").append(n5).append(", capture_bonus_throw=").append(bl).append(", result_bonus_throw=").append(bl2).append(", danger=").append(n6).append(", capture_chance_pct=").append(n11).append(", threatened_pct=").append(n10).append(", heuristic=").append(n9);
         return new AiMoveCandidate(n, n2, n3, point, stringBuilder.toString());
     }
 
@@ -1239,7 +1245,163 @@ ComponentListener {
             n = n2;
             aiMoveCandidate = aiMoveCandidate2;
         }
+        if (aiMoveCandidate.reason == null || aiMoveCandidate.reason.isBlank()) {
+            aiMoveCandidate.reason = this.buildHeuristicAiReason(aiMoveCandidate);
+        }
         return aiMoveCandidate;
+    }
+
+    private String buildHeuristicAiReason(AiMoveCandidate aiMoveCandidate) {
+        Point point = this.aiPieces[aiMoveCandidate.pieceIndex];
+        Point point2 = aiMoveCandidate.forcedTargetState == null ? this.advancePiece(this.routeType(point), this.stepIndex(point), aiMoveCandidate.result) : aiMoveCandidate.forcedTargetState;
+        if (this.isFinishedState(point2)) {
+            return "\uC774 \uB9D0\uC744 \uBA3C\uC800 \uC644\uC8FC\uC2DC\uD0B5\uB2C8\uB2E4.";
+        }
+        int n = this.currentNodeId(this.routeType(point2), this.stepIndex(point2), false);
+        int n2 = n >= 0 ? this.enemyCountOnNode(this.playerPieces, n) : 0;
+        int n3 = n >= 0 ? this.threatCountOnNode(this.playerPieces, n) : 0;
+        int n4 = n >= 0 ? this.friendlyCountOnNode(this.aiPieces, n) : 0;
+        if (n2 > 0 && !this.hasExtraTurn(aiMoveCandidate.result)) {
+            return "\uC0C1\uB300 \uB9D0\uC744 \uC7A1\uACE0 \uD55C \uBC88 \uB354 \uB358\uC9C8 \uC218 \uC788\uC2B5\uB2C8\uB2E4.";
+        }
+        if (n3 == 0 && n4 > 1) {
+            return "\uAC19\uC740 \uD3B8\uACFC \uD569\uB958\uD574 \uC7A1\uD790 \uC704\uD5D8\uC774 \uC801\uC2B5\uB2C8\uB2E4.";
+        }
+        if (n3 == 0) {
+            return "\uC774 \uCE78\uC740 \uC0C1\uB300 \uC704\uD611\uC774 \uC801\uC5B4 \uB354 \uC548\uC804\uD569\uB2C8\uB2E4.";
+        }
+        if (n3 == 1) {
+            return "\uC704\uD5D8\uC744 \uD06C\uAC8C \uB298\uB9AC\uC9C0 \uC54A\uC73C\uBA74\uC11C \uC804\uC9C4\uD569\uB2C8\uB2E4.";
+        }
+        return "\uB354 \uC704\uD5D8\uD55C \uCE78\uC744 \uD53C\uD558\uACE0 \uD750\uB984\uC744 \uC9C0\uD0B5\uB2C8\uB2E4.";
+    }
+
+    private String buildDisplayedAiReason(AiMoveCandidate aiMoveCandidate) {
+        Point point = this.aiPieces[aiMoveCandidate.pieceIndex];
+        Point point2 = aiMoveCandidate.forcedTargetState == null ? this.advancePiece(this.routeType(point), this.stepIndex(point), aiMoveCandidate.result) : aiMoveCandidate.forcedTargetState;
+        if (this.isFinishedState(point2)) {
+            return "\uB2E4\uB978 \uC218\uB97C \uBBF8\uB8E8\uB294 \uAC83\uBCF4\uB2E4, \uC774 \uB9D0\uC744 \uBA3C\uC800 \uC644\uC8FC\uC2DC\uD0A4\uB294 \uD3B8\uC774 \uD750\uB984\uC0C1 \uAC00\uC7A5 \uC88B\uC2B5\uB2C8\uB2E4";
+        }
+        int n = this.currentNodeId(this.routeType(point2), this.stepIndex(point2), false);
+        int n2 = n >= 0 ? this.enemyCountOnNode(this.playerPieces, n) : 0;
+        int n3 = this.captureThreatPercent(this.playerPieces, point2);
+        int n4 = this.captureChancePercent(this.simulateAiPiecesAfterMove(aiMoveCandidate), this.playerPieces);
+        if (n2 > 0) {
+            return "\uC774 \uC218\uB294 \uC9C0\uAE08 \uBC14\uB85C \uC0C1\uB300 \uB9D0\uC744 \uC7A1\uC744 \uC218 \uC788\uACE0, " + this.describeRiskWord(n3);
+        }
+        if (n4 > n3) {
+            return this.describeChanceWord(n4) + ", \uB3D9\uC2DC\uC5D0 " + this.describeRiskWord(n3);
+        }
+        if (n3 > 0) {
+            return this.describeRiskWord(n3) + ", \uADF8\uB798\uB3C4 " + this.describeChanceWord(n4);
+        }
+        return "\uC9C0\uAE08\uC740 \uC7A1\uD790 \uAC71\uC815\uC774 \uC801\uACE0, " + this.describeChanceWord(n4);
+    }
+
+    private String describeChanceWord(int n) {
+        if (n >= 55) {
+            return "\uB2E4\uC74C \uCC28\uB840\uC5D0 \uB2E4\uC2DC \uC7A1\uAE30 \uC88B\uC740 \uC790\uB9AC\uB97C \uC120\uC810\uD558\uAE30 \uC88B\uC2B5\uB2C8\uB2E4";
+        }
+        if (n >= 30) {
+            return "\uB2E4\uC74C \uCC28\uB840\uC5D0 \uC0C1\uB300 \uB9D0\uC744 \uB2E4\uC2DC \uB178\uB824\uBCFC \uAE30\uD68C\uAC00 \uB0A8\uC544 \uC788\uC2B5\uB2C8\uB2E4";
+        }
+        if (n >= 10) {
+            return "\uB2E4\uC74C \uCC28\uB840\uC5D0\uB3C4 \uC0C1\uB300 \uB9D0\uC744 \uD55C \uBC88 \uB354 \uB178\uB824\uBCFC \uC218 \uC788\uC2B5\uB2C8\uB2E4";
+        }
+        return "\uB2E4\uC74C \uCC28\uB840\uC5D0\uB294 \uC7A1\uAE30 \uAE30\uD68C\uB97C \uD06C\uAC8C \uAE30\uB300\uD558\uAE30\uB294 \uC5B4\uB835\uC2B5\uB2C8\uB2E4";
+    }
+
+    private String describeRiskWord(int n) {
+        if (n >= 55) {
+            return "\uC0C1\uB300\uAC00 \uBC14\uB85C \uB2E4\uC2DC \uB530\uB77C\uC640 \uC7A1\uC744 \uC218 \uC788\uC5B4 \uC704\uD5D8\uD55C \uC790\uB9AC\uC785\uB2C8\uB2E4";
+        }
+        if (n >= 30) {
+            return "\uC0C1\uB300\uAC00 \uB2E4\uC74C \uCC28\uB840\uC5D0 \uC774 \uB9D0\uC744 \uB178\uB9B4 \uC218 \uC788\uB294 \uC790\uB9AC\uC785\uB2C8\uB2E4";
+        }
+        if (n >= 10) {
+            return "\uC0C1\uB300\uAC00 \uC798 \uB358\uC9C0\uBA74 \uC774 \uB9D0\uC744 \uAC74\uB4DC\uB9B4 \uC218 \uC788\uC2B5\uB2C8\uB2E4";
+        }
+        return "\uC0C1\uB300\uAC00 \uBC14\uB85C \uAC74\uB4DC\uB9AC\uAE30 \uC5B4\uB824\uC6CC \uBE44\uAD50\uC801 \uC548\uC804\uD55C \uC790\uB9AC\uC785\uB2C8\uB2E4";
+    }
+
+    private Point[] simulateAiPiecesAfterMove(AiMoveCandidate aiMoveCandidate) {
+        Point[] pointArray = this.copyPieceStates(this.aiPieces);
+        Point point = pointArray[aiMoveCandidate.pieceIndex];
+        Point point2 = aiMoveCandidate.forcedTargetState == null ? this.advancePiece(this.routeType(point), this.stepIndex(point), aiMoveCandidate.result) : aiMoveCandidate.forcedTargetState;
+        for (int n : this.stackedGroup(this.aiPieces, aiMoveCandidate.pieceIndex)) {
+            pointArray[n] = point2;
+        }
+        return pointArray;
+    }
+
+    private Point[] copyPieceStates(Point[] pointArray) {
+        Point[] pointArray2 = new Point[pointArray.length];
+        for (int i = 0; i < pointArray.length; ++i) {
+            Point point = pointArray[i];
+            pointArray2[i] = point == null ? null : new Point(point);
+        }
+        return pointArray2;
+    }
+
+    private int captureChancePercent(Point[] pointArray, Point[] pointArray2) {
+        int n = 0;
+        for (int i = 1; i <= 6; ++i) {
+            if (!this.canCaptureWithResult(pointArray, pointArray2, i)) continue;
+            n += this.throwWeight(i);
+        }
+        return (int)Math.round((double)n * 100.0 / 17.0);
+    }
+
+    private int captureThreatPercent(Point[] pointArray, Point point) {
+        if (point == null || this.isFinishedState(point) || this.routeType(point) == -1) {
+            return 0;
+        }
+        int n = this.currentNodeId(this.routeType(point), this.stepIndex(point), false);
+        int n2 = 0;
+        for (int i = 1; i <= 6; ++i) {
+            if (!this.canReachNodeWithResult(pointArray, n, i)) continue;
+            n2 += this.throwWeight(i);
+        }
+        return (int)Math.round((double)n2 * 100.0 / 17.0);
+    }
+
+    private boolean canCaptureWithResult(Point[] pointArray, Point[] pointArray2, int n) {
+        for (Point point : pointArray2) {
+            if (point == null || this.isFinishedState(point) || this.routeType(point) == -1) continue;
+            int n2 = this.currentNodeId(this.routeType(point), this.stepIndex(point), false);
+            if (!this.canReachNodeWithResult(pointArray, n2, n)) continue;
+            return true;
+        }
+        return false;
+    }
+
+    private boolean canReachNodeWithResult(Point[] pointArray, int n, int n2) {
+        int n3 = this.resultSteps(n2);
+        for (Point point : pointArray) {
+            if (point == null || this.isFinishedState(point) || !this.canMovePiece(point, n3)) continue;
+            List<Point> list = this.branchTargetsForPiece(point, n2);
+            if (!list.isEmpty()) {
+                for (Point point2 : list) {
+                    if (point2 == null || this.isFinishedState(point2) || this.currentNodeId(this.routeType(point2), this.stepIndex(point2), false) != n) continue;
+                    return true;
+                }
+                continue;
+            }
+            Point point3 = this.advancePiece(this.routeType(point), this.stepIndex(point), n2);
+            if (this.isFinishedState(point3) || this.currentNodeId(this.routeType(point3), this.stepIndex(point3), false) != n) continue;
+            return true;
+        }
+        return false;
+    }
+
+    private int throwWeight(int n) {
+        return switch (n) {
+            case 1 -> 3;
+            case 2 -> 6;
+            case 3 -> 4;
+            case 4, 5, 6 -> 1;
+            default -> 0;
+        };
     }
 
     private void executeAiMoveChoice(AiMoveCandidate aiMoveCandidate, boolean bl) {
@@ -1253,6 +1415,7 @@ ComponentListener {
         this.pendingTurnResults.remove((Object)aiMoveCandidate.result);
         this.updateThrowLabel("상대");
         this.setAiReasonText(bl ? aiMoveCandidate.reason : "AI 응답을 받지 못해 기본 봇 판단으로 진행했습니다.");
+        this.setAiReasonText(this.buildDisplayedAiReason(aiMoveCandidate));
         this.busy = true;
         if (bl) {
             this.statusLabel.setText("상대 AI가 수를 선택했습니다.");
@@ -1318,7 +1481,7 @@ ComponentListener {
         stringBuilder.append("- If a move captures and gains an extra throw, strongly prefer it over simply advancing.\n");
         stringBuilder.append("- Do not mindlessly push one piece only. Compare finishing, capture tempo, safe stacking, and danger for every option.\n");
         stringBuilder.append("- If a move leaves a piece in danger, avoid it unless the reward is clearly better.\n");
-        stringBuilder.append("- Use the provided candidate fields finishes, capture_bonus_throw, result_bonus_throw, current_stack, landing_stack, and danger.\n");
+        stringBuilder.append("- Use the provided candidate fields finishes, capture_bonus_throw, result_bonus_throw, current_stack, landing_stack, danger, capture_chance_pct, and threatened_pct.\n");
         stringBuilder.append("- Write the reason in easy Korean.\n");
         stringBuilder.append("- Keep the reason within 2 short lines.\n");
         stringBuilder.append("- Use a consistent polite tone ending with phrases like 했습니다, 좋습니다, 불리합니다.\n");
@@ -1326,8 +1489,10 @@ ComponentListener {
         stringBuilder.append("- Explicitly mention the selected piece number and at least one compared alternative.\n");
         stringBuilder.append("- If you chose to bring out a new piece instead of moving an existing one, say why the new piece is better.\n");
         stringBuilder.append("- If you chose one piece over another piece, say why that piece is better than the other piece.\n");
-        stringBuilder.append("- Mention concrete factors like capture, extra throw, finish, stack safety, route progress, or danger.\n");
+        stringBuilder.append("- Mention concrete factors like capture, extra throw, finish, stack safety, route progress, danger, and probability.\n");
+        stringBuilder.append("- When possible, explain analytically with numbers such as threatened_pct and capture_chance_pct.\n");
         stringBuilder.append("- If you mention danger, briefly say why it is dangerous, such as being easy to capture, standing alone, or landing on a threatened node.\n");
+        stringBuilder.append("- If you say a move is safe, also explain why it is safe, such as lower capture risk, joining allies, or avoiding a threatened node.\n");
         stringBuilder.append("- If the legal moves are effectively identical, say that they were equivalent and you chose the lowest id for consistency.\n");
         stringBuilder.append("Return JSON only: {\"choice_id\": number, \"reason\": \"2-line Korean comparison in a consistent polite tone\"}\n\n");
         stringBuilder.append("Pending throw results: ");
@@ -1367,9 +1532,11 @@ ComponentListener {
             this.aiReasonLabel.repaint();
             return;
         }
-        String string2 = this.normalizeAiReasonLines(string);
+        String string2 = this.wrapAiReasonText(this.shortenAiReasonText(string), 20, 3);
         String string3 = string2.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("\n", "<br>");
         this.aiReasonLabel.setText("<html><div style='text-align:center; line-height:1.25;'>AI 선택 이유: " + string3 + "</div></html>");
+        this.aiReasonLabel.setText("<html><div style='text-align:center; white-space:nowrap;'>" + string3 + "</div></html>");
+        this.aiReasonLabel.setText("<html><div style='text-align:center; line-height:1.22;'>" + string3 + "</div></html>");
         this.aiReasonLabel.setVisible(this.currentScreen == 1);
         this.bringTextLayersToFront();
         this.aiReasonLabel.revalidate();
@@ -1384,6 +1551,105 @@ ComponentListener {
             return string2;
         }
         return stringArray[0].trim() + "\n" + stringArray[1].trim();
+    }
+
+    private String shortenAiReasonText(String string) {
+        String string2 = string.replace("\r", " ").replace("\n", " ").replaceAll("\\s+", " ").trim();
+        if (string2.contains("%")) {
+            return string2.length() <= 96 ? string2 : string2.substring(0, 96).trim();
+        }
+        String string3 = this.summarizeAiReasonTextV2(string2);
+        if (string3.length() <= 96) {
+            return string3;
+        }
+        return string3.substring(0, 96).trim();
+    }
+
+    private String wrapAiReasonText(String string, int n, int n2) {
+        String[] stringArray = string.trim().split("\\s+");
+        StringBuilder stringBuilder = new StringBuilder();
+        StringBuilder stringBuilder2 = new StringBuilder();
+        int n3 = 1;
+        for (String string2 : stringArray) {
+            if (stringBuilder2.length() == 0) {
+                stringBuilder2.append(string2);
+                continue;
+            }
+            if (stringBuilder2.length() + 1 + string2.length() <= n) {
+                stringBuilder2.append(' ').append(string2);
+                continue;
+            }
+            if (stringBuilder.length() > 0) {
+                stringBuilder.append('\n');
+            }
+            stringBuilder.append(stringBuilder2);
+            if (n3 >= n2) {
+                return stringBuilder.toString();
+            }
+            ++n3;
+            stringBuilder2.setLength(0);
+            stringBuilder2.append(string2);
+        }
+        if (stringBuilder2.length() > 0 && n3 <= n2) {
+            if (stringBuilder.length() > 0) {
+                stringBuilder.append('\n');
+            }
+            stringBuilder.append(stringBuilder2);
+        }
+        return stringBuilder.toString();
+    }
+
+    private String summarizeAiReasonText(String string) {
+        if (this.containsAny(string, "잡", "capture", "take")) {
+            return this.containsAny(string, "추가", "한 번 더", "extra", "bonus") ? "잡고 한턴 더" : "잡는 수";
+        }
+        if (this.containsAny(string, "완주", "도착", "finish", "goal")) {
+            return "완주 우선";
+        }
+        if (this.containsAny(string, "안전", "risk", "위험", "리스크")) {
+            return this.containsAny(string, "피", "회피", "avoid") ? "위험 회피" : "안전 우선";
+        }
+        if (this.containsAny(string, "합류", "묶", "stack", "join")) {
+            return "합류 우선";
+        }
+        if (this.containsAny(string, "지름길", "분기", "shortcut")) {
+            return "지름길 선택";
+        }
+        if (this.containsAny(string, "앞", "전진", "공격")) {
+            return "전진 우선";
+        }
+        return "최선의 수";
+    }
+
+    private String summarizeAiReasonTextV2(String string) {
+        if (this.containsAny(string, "\uC7A1", "capture", "take")) {
+            return this.containsAny(string, "\uCD94\uAC00", "extra", "bonus") ? "\uC7A1\uACE0 \uD55C \uD134 \uB354 \uAC11\uB2C8\uB2E4" : "\uC0C1\uB300 \uB9D0\uC744 \uC7A1\uB294 \uC218\uC785\uB2C8\uB2E4";
+        }
+        if (this.containsAny(string, "\uC644\uC8FC", "\uB3C4\uCC29", "finish", "goal")) {
+            return "\uC774 \uB9D0\uC744 \uBA3C\uC800 \uC644\uC8FC\uC2DC\uD0B5\uB2C8\uB2E4";
+        }
+        if (this.containsAny(string, "\uC548\uC804", "risk", "\uC704\uD5D8", "\uB9AC\uC2A4\uD06C")) {
+            return this.containsAny(string, "\uD53C", "\uD68C\uD53C", "avoid") ? "\uC704\uD611 \uCE78\uC744 \uD53C\uD574 \uC548\uC804" : "\uC7A1\uD790 \uC704\uD5D8\uC774 \uC801\uC5B4 \uC548\uC804";
+        }
+        if (this.containsAny(string, "\uD569\uB958", "\uBB36", "stack", "join")) {
+            return "\uC6B0\uB9AC \uB9D0\uACFC \uD569\uB958\uD558\uB294 \uC218\uC785\uB2C8\uB2E4";
+        }
+        if (this.containsAny(string, "\uC9C0\uB984\uAE38", "\uBD84\uAE30", "shortcut")) {
+            return "\uC9C0\uB984\uAE38 \uACBD\uB85C\uB97C \uD0D1\uB2C8\uB2E4";
+        }
+        if (this.containsAny(string, "\uC804\uC9C4", "\uACF5\uACA9")) {
+            return "\uC55E\uC73C\uB85C \uBC00\uACE0 \uD750\uB984\uC744 \uC7A1\uC2B5\uB2C8\uB2E4";
+        }
+        return "\uD604\uC7AC \uC704\uCE58\uC5D0\uC11C \uAC00\uC7A5 \uB0AB\uB2E4\uACE0 \uD310\uB2E8\uD588\uC2B5\uB2C8\uB2E4";
+    }
+
+    private boolean containsAny(String string, String ... stringArray) {
+        String string2 = string.toLowerCase();
+        for (String string3 : stringArray) {
+            if (!string2.contains(string3.toLowerCase())) continue;
+            return true;
+        }
+        return false;
     }
 
     private String buildOpenAiRequestBody(String string) {
@@ -2155,7 +2421,7 @@ ComponentListener {
         this.boardView.setVisible(bl3);
         this.yutView.setVisible(bl3);
         this.throwLabel.setVisible(bl3);
-        this.aiReasonLabel.setVisible(bl3 && !this.aiReasonLabel.getText().isBlank());
+        this.aiReasonLabel.setVisible(false);
         this.throwButton.setVisible(bl3);
         this.resetButton.setVisible(bl3);
         if (bl2) {
@@ -2198,7 +2464,7 @@ ComponentListener {
             int n30 = (int)Math.round(470.0 * d);
             int n31 = (n3 - n30) / 2;
             int n32 = (int)Math.round(36.0 * d);
-            int n33 = (int)Math.round(74.0 * d);
+            int n33 = 0;
             int n34 = (int)Math.round(92.0 * d);
             int n35 = (int)Math.round(112.0 * d);
             int n36 = (int)Math.round(44.0 * d);
@@ -2207,7 +2473,7 @@ ComponentListener {
             int n39 = n4 - n38 - (int)Math.round(26.0 * d);
             int n40 = n39 - n34 - (int)Math.round(16.0 * d);
             int n41 = (int)Math.round(12.0 * d);
-            int n42 = n40 - n33 - n41;
+            int n42 = n40;
             int n43 = n42 - n32 - n41;
             int n44 = this.statusLabel.getY() + this.statusLabel.getHeight() + (int)Math.round(24.0 * d);
             int n45 = n43 - n41;
@@ -2222,7 +2488,7 @@ ComponentListener {
             this.boardView.setBounds(n47, n52, n46, n50);
             this.gameMenuButton.setBounds((int)Math.round(18.0 * d), (int)Math.round(18.0 * d), n35, n36);
             this.throwLabel.setBounds(n31, n43, n30, n32);
-            this.aiReasonLabel.setBounds(n31, n42, n30, n33);
+            this.aiReasonLabel.setBounds(0, 0, 0, 0);
             this.yutView.setBounds((n3 - (int)Math.round(372.0 * d)) / 2, n40, (int)Math.round(372.0 * d), n34);
             this.throwButton.setBounds(n7 - n37 - (int)Math.round(16.0 * d), n39, n37, n38);
             this.resetButton.setBounds(n7 + (int)Math.round(16.0 * d), n39, n37, n38);
